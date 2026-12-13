@@ -1,0 +1,4 @@
+# Made with the Castle Method by Median. castlemethod.org. Method copyright (c) 2026 Median E. Al Rawashdah, MIT License.
+# Risk map. Every source folder gets one tier: green, yellow or red.
+# tier    path
+{{RISK}}

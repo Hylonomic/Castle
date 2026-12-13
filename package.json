@@ -1,0 +1,32 @@
+{
+  "name": "castle-method",
+  "version": "1.0.0",
+  "description": "The Castle Method for building software with AI agents, by Median. Six steps, a gate, and a local MCP server. castlemethod.org",
+  "author": "Median E. Al Rawashdah",
+  "license": "MIT",
+  "homepage": "https://castlemethod.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hylonomic/Castle.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "gate": "node kit/castle-check.mjs",
+    "seal": "node kit/master-seal.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "castle-mcp": "mcp/server.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "ai-agents",
+    "agentic-coding",
+    "methodology",
+    "castle-method"
+  ]
+}

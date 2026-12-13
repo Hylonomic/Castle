@@ -1,0 +1,44 @@
+# Reseals the Castle master references (LICENSE, NOTICE) without a console.
+# Copyright (c) 2026 Median E. Al Rawashdah. MIT License.
+#
+# Use after the owner deliberately edits a sealed file on a branch on GitHub:
+#   Actions > Reseal master references > Run workflow > choose that branch > enter the reason.
+# The new seal is committed to the same branch. If run on main, it goes to a new branch instead.
+# Then open (or update) the pull request from that branch to finish.
+name: Reseal master references
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Why the master reference changed"
+        required: true
+permissions:
+  contents: write
+jobs:
+  reseal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Reseal and push a branch
+        env:
+          REASON: ${{ github.event.inputs.reason }}
+        run: |
+          node kit/master-seal.mjs
+          if git diff --quiet castle/master.lock; then
+            echo "::notice::[INFO] Nothing to reseal | Why: every master reference already matches its fingerprint."
+            exit 0
+          fi
+          BRANCH="${GITHUB_REF_NAME}"
+          if [ "$BRANCH" = "main" ]; then
+            BRANCH="reseal-${GITHUB_RUN_ID}"
+            git switch -c "$BRANCH"
+          fi
+          git config user.name "Castle reseal"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add castle/master.lock
+          git commit -m "Reseal master references" -m "Slice: S-001" -m "Spec-Unchanged-Confirmed: owner edit of a master reference" -m "Approved-Master-Change: ${REASON}"
+          git push origin "HEAD:${BRANCH}"
+          echo "::notice::[INFO] Pushed branch $BRANCH | Why: open a pull request from it so the owner approves the new seal."

@@ -1,0 +1,4 @@
+# Castle master references. Sealed by the owner. Do not edit by hand.
+# Reseal with: node kit/master-seal.mjs   Commit with: Approved-Master-Change: reason
+3ff60e004f91c4f2138344b4706b06f62c9b420783bf7d442aaff9b972c20fb5  LICENSE
+b23a6faaa0db9d908ae9aa78de262954baa49d6936bd967948a3a3f1b79f0141  NOTICE.md

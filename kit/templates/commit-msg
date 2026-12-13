@@ -1,0 +1,4 @@
+#!/bin/sh
+# Castle Method commit check, by Median. castlemethod.org. Method copyright (c) 2026 Median E. Al Rawashdah, MIT License.
+# Enable once with: git config core.hooksPath .githooks
+CASTLE_STAGED=1 CASTLE_MSG_FILE="$1" node kit/castle-check.mjs

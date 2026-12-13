@@ -1,0 +1,7 @@
+# Weekly update proposals for GitHub Actions and npm packages. Copyright (c) 2026 Median E. Al Rawashdah.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
