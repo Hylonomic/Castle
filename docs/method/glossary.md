@@ -1,7 +1,7 @@
 ---
 order: 10
 title: Glossary
-description: Every Castle term, in the castle and precisely.
+description: Every term of the Castle Method, explained twice: once with toy bricks, and once precisely, for engineers.
 ---
 <!-- Castle Method documentation by Median. castlemethod.org. Copyright (c) 2026 Median E. Al Rawashdah. MIT License. -->
 # Glossary
