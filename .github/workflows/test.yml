@@ -17,7 +17,6 @@ jobs:
           node-version: 24
       - run: npm test
   castle-gate:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,6 +27,6 @@ jobs:
           node-version: 24
       - name: Castle gate
         env:
-          CASTLE_BASE: origin/${{ github.base_ref }}
+          CASTLE_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
           CASTLE_LOG_INFO: "1"
         run: node kit/castle-check.mjs

@@ -1,6 +1,11 @@
 # Castle Method gate, by Median. castlemethod.org. Method copyright (c) 2026 Median E. Al Rawashdah, MIT License.
 name: castle-gate
-on: [pull_request]
+# It runs on every pull request, and again on every push to the default branch, so a change
+# that bypassed review still leaves a failed check on record.
+on:
+  pull_request:
+  push:
+    branches: [main, master]
 permissions:
   contents: read
 jobs:
@@ -18,6 +23,6 @@ jobs:
           {{TEST_COMMAND}}
       - name: Castle gate
         env:
-          CASTLE_BASE: origin/${{ github.base_ref }}
+          CASTLE_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
           CASTLE_LOG_INFO: "1"
         run: node kit/castle-check.mjs

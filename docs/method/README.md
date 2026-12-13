@@ -6,7 +6,7 @@ description: The Castle Method in one page. Six steps for building software with
 <!-- Castle Method documentation by Median. castlemethod.org. Copyright (c) 2026 Median E. Al Rawashdah. MIT License. -->
 # The Castle Method
 
-Version 1.1. Created by Median. Free for everyone, under the MIT License.
+Version 1.2. Created by Median. Free for everyone, under the MIT License.
 
 AI agents write code faster than anyone can read it. That changes what matters. Building is no longer the hard part. Knowing that what was built is right, is. Castle is six steps that make the right thing the easy thing, and make the wrong thing loud.
 

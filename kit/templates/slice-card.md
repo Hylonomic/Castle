@@ -16,3 +16,6 @@ Out of scope:
 
 Done when:
 All checks pass, the gate is green, and the second look found nothing blocking.
+
+Fault proof (red slices, required before Status: done):
+Fault proof: where the evidence lives, for example castle/records/D-002.md

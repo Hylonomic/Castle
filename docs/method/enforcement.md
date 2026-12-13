@@ -48,7 +48,7 @@ git config core.hooksPath .githooks
 
 ## Layer 4: the gate
 
-`.github/workflows/castle.yml` runs your test command, then `node kit/castle-check.mjs` with `CASTLE_BASE` set to the pull request base.
+`.github/workflows/castle.yml` runs your test command, then `node kit/castle-check.mjs`, on every pull request and again on every push to the default branch. A change that bypassed review still leaves a failed check on record.
 
 ## Layer 5: the castle wall
 

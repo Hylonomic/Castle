@@ -1,5 +1,17 @@
 # Changelog
 
+## Castle 1.2 (2026-12-13)
+Fewer false alarms. More real proof.
+
+- A version bump in package.json, composer.json or their lockfiles no longer needs dependency
+  approval. Adding, removing or changing a package still does.
+- A red slice marked done must carry a `Fault proof:` line showing its tests catch real faults.
+- The gate warns on any acceptance test that names a check but contains no assertion.
+- The gate now runs on every push to the default branch too, so a change that bypassed review
+  leaves a failed check on record.
+- This repository's own red slices are proven: 22 of 22 deliberate faults caught
+  (castle/records/D-001-fault-proof.md).
+
 ## Castle 1.1 (2026-12-13)
 Built to withstand scrutiny.
 

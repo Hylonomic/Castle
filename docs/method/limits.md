@@ -21,11 +21,11 @@ description: "What the Castle Method does not do, where it can fail, and when no
 | Limit | Why | What to do about it |
 |---|---|---|
 | **A wrong test, sealed, protects the wrong behavior.** | The method trusts approved checks. | Prove red tests catch faults. Review checks as carefully as code. Fix wrong tests in the open. |
-| **Traceability is not verification.** | The gate checks that a test names its check, not that it tests it well. | Mutation testing, and a reviewer reading the test. |
+| **Traceability is not verification.** | The gate checks that a test names its check, flags tests with no assertion, and requires recorded fault proof for red slices. It cannot judge whether an assertion is the right one. | Mutation testing, and a reviewer reading the test. |
 | **Reviewers share blind spots.** | Two sessions of the same model fail in similar ways. | Diverse reviewers by tier: another model, and a human for red. |
 | **Commit text is not authority.** | Anyone can type an approval line. | Branch protection and code owner review. The gate surfaces every claim. |
-| **Admins can bypass everything.** | Repository administrators can override rulesets. | Keep admin rights few. Audit bypasses. |
-| **Hooks depend on the agent.** | The seal guard works only where the agent runs hooks. | The gate in CI is the real wall. Hooks just save time. |
+| **Admins can bypass review.** | Repository administrators can override rulesets. | The gate also runs on every push to the default branch, so a bypass leaves a failed check on record. Keep admin rights few. |
+| **Hooks depend on the agent.** | The seal guard works only where the agent runs hooks. | The gate in CI is the real wall, on every pull request and every push. Hooks just save time. |
 | **Risk by folder is approximate.** | Risk flows through calls, data and configuration. | Tier by what code can cause. Tier up when unsure. |
 | **It stops at your repository.** | Builds, deploys and infrastructure live elsewhere. | Pair Castle with build provenance, signed releases and change control for infrastructure. |
 | **Production is where systems really fail.** | Load, outages and people don't appear in tests. | Release evidence for red: tested rollback, monitoring, staged rollout. |

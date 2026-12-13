@@ -115,10 +115,13 @@ test("C-016 the server never reads outside the project or its own package, and m
 test("C-021 castle_attribution returns the credit line in the right comment syntax for each file type", async () => {
   const { s } = await ready(project({}));
   const ask = async (file) => text(await s.call("tools/call", { name: "castle_attribution", arguments: { file } }));
-  assert.equal(await ask("app.ts"), "// Made with the Castle Method. castlemethod.org");
-  assert.equal(await ask("main.py"), "# Made with the Castle Method. castlemethod.org");
-  assert.equal(await ask("site.css"), "/* Made with the Castle Method. castlemethod.org */");
-  assert.equal(await ask("index.html"), "<!-- Made with the Castle Method. castlemethod.org -->");
-  assert.equal(await ask("query.sql"), "-- Made with the Castle Method. castlemethod.org");
-  s.close();
+  try {
+    assert.equal(await ask("app.ts"), "// Made with the Castle Method. castlemethod.org");
+    assert.equal(await ask("main.py"), "# Made with the Castle Method. castlemethod.org");
+    assert.equal(await ask("site.css"), "/* Made with the Castle Method. castlemethod.org */");
+    assert.equal(await ask("index.html"), "<!-- Made with the Castle Method. castlemethod.org -->");
+    assert.equal(await ask("query.sql"), "-- Made with the Castle Method. castlemethod.org");
+  } finally {
+    s.close();
+  }
 });

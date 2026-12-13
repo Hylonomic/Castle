@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECT = path.resolve(process.env.CASTLE_PROJECT_DIR || process.cwd());
 const DOCS = path.join(PKG, "docs", "method");

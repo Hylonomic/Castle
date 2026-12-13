@@ -14,7 +14,7 @@ description: Step T of the Castle Method. Turn every check into a failing test b
 
 > **Precisely**
 >
-> The Builder turns every check of the approved slice into an acceptance test in `tests/acceptance/`, each carrying its C-ID. Every test MUST fail before implementation, for the right reason. Once the Owner approves them, the tests are sealed: new test files MAY be created, existing ones MUST NOT be edited without `Approved-Test-Change: reason` from the Owner. The seal is enforced by the seal guard, the commit hook and the gate. Yellow slices SHOULD, and red slices MUST, show that their tests catch real faults, using mutation testing or deliberate fault injection. **Exit gate:** every check has a test, every test fails correctly, red tests are proven to catch faults, and all of them are sealed.
+> The Builder turns every check of the approved slice into an acceptance test in `tests/acceptance/`, each carrying its C-ID. Every test MUST fail before implementation, for the right reason. Once the Owner approves them, the tests are sealed: new test files MAY be created, existing ones MUST NOT be edited without `Approved-Test-Change: reason` from the Owner. The seal is enforced by the seal guard, the commit hook and the gate. Yellow slices SHOULD, and red slices MUST, show that their tests catch real faults, using mutation testing or deliberate fault injection. The gate fails a red slice marked done without a `Fault proof:` line, and warns on any acceptance test that names a check but contains no assertion. **Exit gate:** every check has a test, every test fails correctly, red tests are proven to catch faults, and all of them are sealed.
 
 ## Why seal the tests
 
@@ -43,7 +43,7 @@ So prove it. **Mutation testing** makes small deliberate bugs in the code, one a
 |---|---|
 | Green | Not required |
 | Yellow | SHOULD run mutation testing on changed code |
-| Red | MUST show every check catches at least one deliberate fault |
+| Red | MUST show every check catches at least one deliberate fault, recorded in a `Fault proof:` line |
 
 ## When a sealed test is wrong
 

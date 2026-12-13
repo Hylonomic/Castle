@@ -2,7 +2,7 @@
 /*
  * Name: Castle Gate
  * Copyright: Median E. Al Rawashdah (c) 2026. The Castle Method was created by Median.
- * Version: v1.10
+ * Version: v1.20
  * Link: https://castlemethod.org
  * License: MIT. Keep this notice in all copies or substantial portions of this file.
  * Description: The gate of the Castle Method. Verifies the charter, the risk map, slice cards,
@@ -30,7 +30,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-const METHOD_VERSION = "1.1";
+const METHOD_VERSION = "1.2";
 const AUTHOR = "Median E. Al Rawashdah";
 const HOME = "https://castlemethod.org";
 const ATTRIBUTION_MARK = "castlemethod.org";
@@ -52,6 +52,13 @@ const SLICE_DIR = "castle/slices/";
 const SPEC_DIR = "castle/specs/";
 const CHARTER_RECOMMENDED = ["## Quality attributes", "## Assumptions"];
 const DEPENDENCY_FILE = /(^|\/)(package\.json|package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|requirements[^/]*\.txt|Pipfile(\.lock)?|pyproject\.toml|poetry\.lock|uv\.lock|go\.mod|go\.sum|Cargo\.toml|Cargo\.lock|Gemfile(\.lock)?|pom\.xml|build\.gradle(\.kts)?|gradle\.lockfile|composer\.(json|lock)|packages\.config|[^/]+\.csproj|Directory\.Packages\.props|Package\.swift|Package\.resolved|pubspec\.(yaml|lock)|mix\.(exs|lock))$/;
+const JSON_MANIFEST = /(^|\/)(package\.json|composer\.json)$/;
+const JSON_LOCK = /(^|\/)(package-lock\.json|npm-shrinkwrap\.json)$/;
+const DEP_KEYS = ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies",
+  "bundleDependencies", "bundledDependencies", "overrides", "resolutions", "require", "require-dev",
+  "replace", "conflict", "repositories"];
+const ASSERTION = /assert|expect\s*\(|\.should\b|\bshould\s*\(|\bverify\s*\(|\bt\.(Error|Errorf|Fatal|Fatalf|Fail)\b|XCTAssert|EXPECT_|ASSERT_|\brequire\.|pytest\.raises|\braise\b|\bthrow\b|\bThen\b/;
+const TEST_CODE = /\.(m?js|cjs|jsx|ts|tsx|py|rb|go|rs|java|kt|scala|swift|c|cc|cpp|cs|php|ex|exs|dart|feature)$/i;
 const APPROVAL_LINE = /^(Approved-[A-Za-z-]+|Spec-Unchanged-Confirmed):[ \t]*(.*)$/gm;
 const CHARTER_HEADINGS = ["## Mission", "## People", "## Needs", "## Scenarios",
   "## Success measures", "## Never events"];
@@ -222,6 +229,11 @@ function checkSlices() {
         "Only green, yellow and red are defined, so any other value leaves the required rigor unknown.");
     }
     const status = text.match(/Status:\s*(\w+)/);
+    if (tier && tier[1].toLowerCase() === "red" && status && status[1].toLowerCase() === "done"
+      && !/^Fault proof:[ \t]*\S/m.test(text)) {
+      log("ERROR", file + " is a red slice marked done without a Fault proof line",
+        "A sealed test protects you only if it can fail. Red slices must show each check catches a deliberate fault, by mutation testing or fault injection, and record where that evidence lives in a Fault proof: line.");
+    }
     if (status && status[1].toLowerCase() !== "draft") {
       for (const id of text.match(CHECK_ID) || []) {
         referenced.add(id);
@@ -244,8 +256,14 @@ function checkTests(cfg, referenced) {
         log("INFO", "Skipped unreadable file " + file, "Only text files can contain check IDs.");
         continue;
       }
-      for (const id of text.match(CHECK_ID) || []) {
+      const ids = text.match(CHECK_ID) || [];
+      for (const id of ids) {
         found.add(id);
+      }
+      if (ids.length > 0 && TEST_CODE.test(file) && cfg.lockedTestDirs.some((d) => file.startsWith(d))
+        && !ASSERTION.test(text)) {
+        log("WARN", "Acceptance test " + file + " names " + [...new Set(ids)].join(", ") + " but contains no assertion",
+          "A test with a check ID and nothing that can fail passes the gate and catches nothing. Traceability is not verification.");
       }
     }
   }
@@ -352,6 +370,52 @@ function existedBefore(file) {
   return result.status === 0;
 }
 
+function parseJson(text) {
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    return null;
+  }
+}
+
+function previousVersion(file) {
+  const ref = STAGED ? "HEAD" : BASE;
+  const result = spawnSync("git", ["show", ref + ":" + file], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  return result.status === 0 ? result.stdout : null;
+}
+
+function withoutOwnVersion(lock) {
+  const copy = JSON.parse(JSON.stringify(lock));
+  delete copy.name;
+  delete copy.version;
+  if (copy.packages && copy.packages[""]) {
+    delete copy.packages[""].name;
+    delete copy.packages[""].version;
+  }
+  return JSON.stringify(copy);
+}
+
+function dependenciesChanged(file) {
+  if (!JSON_MANIFEST.test(file) && !JSON_LOCK.test(file)) {
+    return true;
+  }
+  const before = previousVersion(file);
+  const now = exists(file) ? parseJson(read(file)) : null;
+  const old = before === null ? null : parseJson(before);
+  if (!now || !old) {
+    return true;
+  }
+  if (JSON_LOCK.test(file)) {
+    return withoutOwnVersion(now) !== withoutOwnVersion(old);
+  }
+  const changed = DEP_KEYS.some((k) => JSON.stringify(now[k] || null) !== JSON.stringify(old[k] || null));
+  if (!changed) {
+    log("INFO", file + " changed outside its dependency sections",
+      "Name, version, scripts and metadata are not packages, so no dependency approval is needed.");
+  }
+  return changed;
+}
+
 function checkChanges(cfg, tiers, files, messages) {
   const src = files.filter((f) => cfg.sourceDirs.some((d) => f.startsWith(d)));
   if (src.length > 0 && !SLICE_LINE.test(messages)) {
@@ -370,7 +434,7 @@ function checkChanges(cfg, tiers, files, messages) {
     log("ERROR", "Existing acceptance tests changed: " + locked.join(", "),
       "Approved checks are sealed so an agent cannot weaken a test to make it pass. The owner must add Approved-Test-Change: reason, to the commit message.");
   }
-  const deps = files.filter((f) => DEPENDENCY_FILE.test(f));
+  const deps = files.filter((f) => DEPENDENCY_FILE.test(f) && dependenciesChanged(f));
   if (deps.length > 0 && cfg.dependencyApproval !== false && !messages.includes("Approved-Dependency:")) {
     log("ERROR", "Dependency files changed without approval: " + deps.join(", "),
       "Every new or updated package is code you did not write and cannot see, and the main road for supply chain attacks. The owner must add Approved-Dependency: package and reason, to the commit message.");

@@ -95,7 +95,7 @@ test("C-001 good work with a Slice line passes and shows attribution", () => {
   commit(dir, { "src/garden/garden.js": "export const flowers = 4;\n" }, "More flowers\n\nSlice: S-001");
   const r = gate(dir);
   assert.equal(r.code, 0, r.out);
-  assert.match(r.out, /Castle Method v1\.1 by Median \| Copyright \(c\) 2026 Median E\. Al Rawashdah, MIT License \| https:\/\/castlemethod\.org/);
+  assert.match(r.out, /Castle Method v1\.2 by Median \| Copyright \(c\) 2026 Median E\. Al Rawashdah, MIT License \| https:\/\/castlemethod\.org/);
 });
 
 test("C-002 source change without a Slice line is bounced", () => {
@@ -213,4 +213,40 @@ test("C-024 a charter without quality attributes or assumptions passes with a wa
   assert.equal(r.code, 0, r.out);
   assert.match(r.out, /Charter has no ## Quality attributes section/);
   assert.match(r.out, /Charter has no ## Assumptions section/);
+});
+
+test("C-025 a version bump in package.json and its lockfile needs no dependency approval; a new package still does", () => {
+  const pkg = (v, deps) => JSON.stringify({ name: "castle-app", version: v, dependencies: deps }, null, 2) + "\n";
+  const lock = (v, deps) => JSON.stringify({ name: "castle-app", version: v, lockfileVersion: 3,
+    packages: { "": { name: "castle-app", version: v, dependencies: deps } } }, null, 2) + "\n";
+  const deps = { "left-pad": "1.3.0" };
+  const dir = makeRepo({ "package.json": pkg("1.0.0", deps), "package-lock.json": lock("1.0.0", deps) });
+  commit(dir, { "package.json": pkg("1.1.0", deps), "package-lock.json": lock("1.1.0", deps) }, "Release 1.1.0\n\nSlice: S-001");
+  const bump = gate(dir);
+  assert.equal(bump.code, 0, bump.out);
+  const more = { "left-pad": "1.3.0", "is-odd": "3.0.1" };
+  commit(dir, { "package.json": pkg("1.1.0", more), "package-lock.json": lock("1.1.0", more) }, "Add a package\n\nSlice: S-001");
+  const added = gate(dir);
+  assert.equal(added.code, 1, added.out);
+  assert.match(added.out, /Dependency files changed without approval: .*package\.json/);
+  assert.match(added.out, /Dependency files changed without approval: .*package-lock\.json/);
+});
+
+test("C-026 a red slice marked done without a Fault proof line is bounced; with one, it passes", () => {
+  const done = SLICE.replace("Status: approved", "Status: done");
+  const bare = makeRepo({ "castle/slices/S-001.md": done });
+  const r = gate(bare);
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /red slice marked done without a Fault proof line/);
+  const proven = makeRepo({ "castle/slices/S-001.md": done + "Fault proof: castle/records/D-001.md, mutation score 100 percent on src/bridge/\n" });
+  assert.equal(gate(proven).code, 0);
+});
+
+test("C-027 an acceptance test that names a check but contains no assertion is flagged as hollow", () => {
+  const dir = makeRepo({ "tests/acceptance/bridge.test.js": "// C-001 bridge holds ten knights\ntest(\"C-001\", () => {});\n" });
+  const r = gate(dir);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /bridge\.test\.js names C-001 but contains no assertion/);
+  const solid = makeRepo({ "tests/acceptance/bridge.test.js": "// C-001\ntest(\"C-001\", () => { assert.equal(strength, 10); });\n" });
+  assert.doesNotMatch(gate(solid).out, /contains no assertion/);
 });

@@ -26,10 +26,11 @@ The gate fails a change when:
 - the Charter is missing a heading,
 - a promised check has no test,
 - a master reference changed without a new seal,
-- a dependency file changed without `Approved-Dependency:`,
+- a dependency file changed without `Approved-Dependency:` (a plain version bump in package.json or its lockfile does not count),
+- a red slice is marked done without a `Fault proof:` line,
 - a new source file lacks the Castle attribution.
 
-It also lists every approval claimed in commit text as a warning, so a human confirms it.
+It also warns on acceptance tests that contain no assertion, and lists every approval claimed in commit text so a human confirms it.
 
 ## Fast loops, small slices
 
