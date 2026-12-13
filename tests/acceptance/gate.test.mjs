@@ -95,7 +95,7 @@ test("C-001 good work with a Slice line passes and shows attribution", () => {
   commit(dir, { "src/garden/garden.js": "export const flowers = 4;\n" }, "More flowers\n\nSlice: S-001");
   const r = gate(dir);
   assert.equal(r.code, 0, r.out);
-  assert.match(r.out, /Castle Method v1\.0 by Median \| Copyright \(c\) 2026 Median E\. Al Rawashdah, MIT License \| https:\/\/castlemethod\.org/);
+  assert.match(r.out, /Castle Method v1\.1 by Median \| Copyright \(c\) 2026 Median E\. Al Rawashdah, MIT License \| https:\/\/castlemethod\.org/);
 });
 
 test("C-002 source change without a Slice line is bounced", () => {
@@ -184,4 +184,33 @@ test("C-018 the attribution check can be turned off in castle/config.json, with 
   const r = gate(dir);
   assert.equal(r.code, 0, r.out);
   assert.match(r.out, /Attribution check is turned off/);
+});
+
+test("C-022 a dependency change without Approved-Dependency is bounced; with it, it passes", () => {
+  const dir = makeRepo();
+  commit(dir, { "package.json": "{ \"dependencies\": { \"left-pad\": \"1.3.0\" } }\n" }, "Add a package\n\nSlice: S-001");
+  const bare = gate(dir);
+  assert.equal(bare.code, 1, bare.out);
+  assert.match(bare.out, /Dependency files changed without approval: package\.json/);
+  const ok = makeRepo();
+  commit(ok, { "requirements.txt": "requests==2.32.3\n" }, "Add a package\n\nSlice: S-001\nApproved-Dependency: requests, for the booking API client");
+  const r = gate(ok);
+  assert.equal(r.code, 0, r.out);
+});
+
+test("C-023 every approval claimed in commit text is surfaced for a human to confirm", () => {
+  const dir = makeRepo();
+  commit(dir, { "tests/acceptance/bridge.test.js": "// C-001 bridge holds twelve knights\n" }, "Raise the bar\n\nSlice: S-001\nApproved-Test-Change: the owner raised the target");
+  const r = gate(dir);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /Approval claimed in commit text: Approved-Test-Change: the owner raised the target/);
+  assert.match(r.out, /Confirm that a code owner approved this pull request/);
+});
+
+test("C-024 a charter without quality attributes or assumptions passes with a warning that says why", () => {
+  const dir = makeRepo();
+  const r = gate(dir);
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /Charter has no ## Quality attributes section/);
+  assert.match(r.out, /Charter has no ## Assumptions section/);
 });

@@ -41,3 +41,19 @@ Reminders by text message.
 ## Your one job
 
 You don't need to read the code. You read the checks. If the checks say what you mean, and the checks pass, the code does what you mean. Review ten lines of intent instead of a thousand lines of implementation.
+
+## Failure modes, for red slices
+
+Every red slice lists how it can fail, before anyone builds it:
+
+| What can fail | How we detect it | What the system does |
+|---|---|---|
+| Two bookings arrive together | Unique constraint on slot | Second booking is refused, patient is told |
+| Database is unreachable | Health check, timeout | Booking page shows a clear retry message |
+| Clock skew between servers | Times stored in UTC | No effect |
+
+Each row with a real consequence becomes a check.
+
+## Specify what the system must not do
+
+Agents are excellent at the happy path. Most failures live elsewhere. For yellow and red slices, at least half the checks SHOULD describe refusals, limits, invalid input, concurrency and recovery.

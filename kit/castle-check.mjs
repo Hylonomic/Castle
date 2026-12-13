@@ -2,12 +2,14 @@
 /*
  * Name: Castle Gate
  * Copyright: Median E. Al Rawashdah (c) 2026. The Castle Method was created by Median.
- * Version: v1.00
+ * Version: v1.10
  * Link: https://castlemethod.org
  * License: MIT. Keep this notice in all copies or substantial portions of this file.
  * Description: The gate of the Castle Method. Verifies the charter, the risk map, slice cards,
  *   check to test traceability, red tier spec discipline, sealed acceptance tests, sealed
- *   master references, and that every new source file carries the Castle attribution.
+ *   master references, approved dependency changes, and that every new source file carries
+ *   the Castle attribution. Every approval claimed in commit text is surfaced for a human
+ *   to confirm, because commit text alone is not authority.
  *   Exits 1 when an error is found in enforce mode. In observe mode (for existing projects)
  *   errors are reported as warnings.
  *
@@ -20,14 +22,15 @@
  *
  * Configuration: castle/config.json (optional)
  *   { "mode": "enforce" | "observe", "sourceDirs": ["src/"], "testDirs": ["tests/"],
- *     "lockedTestDirs": ["tests/acceptance/"], "attribution": true }
+ *     "lockedTestDirs": ["tests/acceptance/"], "attribution": true,
+ *     "dependencyApproval": true }
  */
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-const METHOD_VERSION = "1.0";
+const METHOD_VERSION = "1.1";
 const AUTHOR = "Median E. Al Rawashdah";
 const HOME = "https://castlemethod.org";
 const ATTRIBUTION_MARK = "castlemethod.org";
@@ -47,6 +50,9 @@ const CONFIG = "castle/config.json";
 const MASTER_LOCK = "castle/master.lock";
 const SLICE_DIR = "castle/slices/";
 const SPEC_DIR = "castle/specs/";
+const CHARTER_RECOMMENDED = ["## Quality attributes", "## Assumptions"];
+const DEPENDENCY_FILE = /(^|\/)(package\.json|package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|requirements[^/]*\.txt|Pipfile(\.lock)?|pyproject\.toml|poetry\.lock|uv\.lock|go\.mod|go\.sum|Cargo\.toml|Cargo\.lock|Gemfile(\.lock)?|pom\.xml|build\.gradle(\.kts)?|gradle\.lockfile|composer\.(json|lock)|packages\.config|[^/]+\.csproj|Directory\.Packages\.props|Package\.swift|Package\.resolved|pubspec\.(yaml|lock)|mix\.(exs|lock))$/;
+const APPROVAL_LINE = /^(Approved-[A-Za-z-]+|Spec-Unchanged-Confirmed):[ \t]*(.*)$/gm;
 const CHARTER_HEADINGS = ["## Mission", "## People", "## Needs", "## Scenarios",
   "## Success measures", "## Never events"];
 const SLICE_FIELDS = ["ID:", "Tier:", "Needs:", "Checks:", "Status:"];
@@ -141,6 +147,14 @@ function checkCharter() {
     if (!text.includes(heading)) {
       log("ERROR", "Charter lacks heading " + heading,
         "Each heading answers a question that agents and inspectors rely on. A missing heading means that question was never answered.");
+    }
+  }
+  for (const heading of CHARTER_RECOMMENDED) {
+    if (!text.includes(heading)) {
+      log("WARN", "Charter has no " + heading + " section",
+        heading === "## Quality attributes"
+          ? "Systems fail in production on speed, availability, security and cost, not only on features. State measurable targets so checks can hold the system to them."
+          : "Every plan rests on assumptions. Writing them down shows what to re-check when the world changes.");
     }
   }
   log("INFO", "Charter checked", "Confirms Step C is complete before any building is accepted.");
@@ -355,6 +369,15 @@ function checkChanges(cfg, tiers, files, messages) {
   if (locked.length > 0 && !messages.includes("Approved-Test-Change:")) {
     log("ERROR", "Existing acceptance tests changed: " + locked.join(", "),
       "Approved checks are sealed so an agent cannot weaken a test to make it pass. The owner must add Approved-Test-Change: reason, to the commit message.");
+  }
+  const deps = files.filter((f) => DEPENDENCY_FILE.test(f));
+  if (deps.length > 0 && cfg.dependencyApproval !== false && !messages.includes("Approved-Dependency:")) {
+    log("ERROR", "Dependency files changed without approval: " + deps.join(", "),
+      "Every new or updated package is code you did not write and cannot see, and the main road for supply chain attacks. The owner must add Approved-Dependency: package and reason, to the commit message.");
+  }
+  for (const m of messages.matchAll(APPROVAL_LINE)) {
+    log("WARN", "Approval claimed in commit text: " + m[1] + ": " + (m[2] || "(no reason given)"),
+      "Anyone, including an agent, can type this line. It is not authority on its own. Confirm that a code owner approved this pull request before it merges.");
   }
   log("INFO", "Change set checked: " + files.length + " file(s)",
     "Confirms traceability, red tier spec discipline and acceptance test locks for this change.");

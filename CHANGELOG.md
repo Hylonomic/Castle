@@ -1,5 +1,20 @@
 # Changelog
 
+## Castle 1.1 (2026-12-13)
+Built to withstand scrutiny.
+
+- The gate now rejects dependency changes without `Approved-Dependency:`, because packages are
+  code nobody on the team has read.
+- The gate lists every approval claimed in commit text as a warning, because commit text is a
+  record, not authority. A code owner must confirm it.
+- The Charter gains two recommended sections, Quality attributes and Assumptions. The gate warns
+  while they are missing.
+- Charter: four questions for finding never events. Assess: risk beyond folders. Specify: failure
+  modes for red slices. Test: proof that tests catch faults, and an open process for fixing a
+  wrong sealed test. Loop: dependency and secret rules. Evidence: reviewer independence scaled
+  by tier, and release evidence for red.
+- New pages: Measure, Standards and Limits.
+
 ## Castle 1.0 (2026-12-13)
 Castle is the first release of the method under its new name, by Median. Six steps, one rule:
 the robot builds, and the robot never grades its own work.

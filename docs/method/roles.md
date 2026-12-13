@@ -1,5 +1,5 @@
 ---
-order: 8
+order: 11
 title: Roles
 description: Owner, Builder, Inspector and Gate. Who does what in the Castle Method.
 ---

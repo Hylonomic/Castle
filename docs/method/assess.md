@@ -45,3 +45,13 @@ When red code changes, its spec changes in the same pull request. If the behavio
 ```
 Spec-Unchanged-Confirmed: refactor only, behavior identical
 ```
+
+## Risk lives in behavior, not only in folders
+
+Folders are a practical start, not the whole truth. Risk also travels:
+
+- **Through calls.** Green code that calls a red function, or decides who may call it, carries red risk. Tier by what the code can cause, not where it sits.
+- **Through data.** Personal, financial and health data make every path that touches them at least yellow.
+- **Through configuration.** Permissions, feature flags, infrastructure and secrets can be more dangerous than code. Classify those paths too.
+
+When in doubt, tier up. A slice that touches several areas takes the highest tier among them. Review the risk map whenever the architecture changes, and at least every quarter.

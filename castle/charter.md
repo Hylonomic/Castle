@@ -35,3 +35,12 @@ Public repository on GitHub, MIT License. No network access in the kit. No proje
 
 ## Out of scope
 The website at castlemethod.org, which is maintained separately and consumes this repository.
+
+## Quality attributes
+The gate finishes in under 5 seconds on a repository of 10,000 files.
+The kit and the MCP server have zero runtime dependencies.
+Every gate message says why it fired.
+
+## Assumptions
+Projects use git and a CI system that can run Node.js 22 or newer.
+The owner reviews acceptance checks; the method is not a substitute for that review.

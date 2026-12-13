@@ -1,4 +1,4 @@
-# Castle Method v1.0 risk map, by Median. castlemethod.org. Copyright (c) 2026 Median E. Al Rawashdah. MIT License.
+# Castle Method v1.1 risk map, by Median. castlemethod.org. Copyright (c) 2026 Median E. Al Rawashdah. MIT License.
 # tier    path
 red       kit/
 yellow    mcp/

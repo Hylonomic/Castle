@@ -1,5 +1,5 @@
 ---
-order: 9
+order: 12
 title: Standard prompts
 description: The standard prompts of the Castle Method, to use word for word.
 ---
@@ -16,7 +16,7 @@ description: The standard prompts of the Castle Method, to use word for word.
 
 ## Charter interview (C)
 
-> Interview me one question at a time to fill castle/charter.md. Cover mission, people, needs, scenarios (good day, bad day, disaster day), success measures and never events. Challenge vague answers. Draft the file when done; I will save it myself.
+> Interview me one question at a time to fill castle/charter.md. Cover mission, people, needs, scenarios (good day, bad day, disaster day), success measures, never events, quality attributes with measurable targets, and assumptions. To find never events, ask for each need what happens if it occurs twice, never, to the wrong one, or at the wrong time. Challenge vague answers. Draft the file when done; I will save it myself.
 
 ## Specify the next slice (S)
 
@@ -32,7 +32,7 @@ description: The standard prompts of the Castle Method, to use word for word.
 
 ## Second look (E, in a new session)
 
-> You are the Inspector, not the builder. Review the diff for S-xxx against castle/charter.md, the slice card, AGENTS.md and the spec if red. Look specifically for tests weakened or special cased, hardcoded answers, unhandled errors, security issues, changes outside the slice, and anything that could trigger a never event. Report blocking and non blocking items separately.
+> You are the Inspector, not the builder. Assume the change is wrong until the evidence shows otherwise. Review the diff for S-xxx against castle/charter.md, the slice card, AGENTS.md and the spec if red. Look specifically for tests weakened, hollow or special cased, hardcoded answers, unhandled errors, security issues, new dependencies, secrets, changes outside the slice, and anything that could trigger a never event or miss a quality attribute. For each check, say whether its test would fail if the behavior broke. Report blocking and non blocking items separately.
 
 ## Bringing Castle to an existing project
 

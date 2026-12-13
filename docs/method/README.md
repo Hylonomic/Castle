@@ -6,7 +6,7 @@ description: The Castle Method in one page. Six steps for building software with
 <!-- Castle Method documentation by Median. castlemethod.org. Copyright (c) 2026 Median E. Al Rawashdah. MIT License. -->
 # The Castle Method
 
-Version 1.0. Created by Median. Free for everyone, under the MIT License.
+Version 1.1. Created by Median. Free for everyone, under the MIT License.
 
 AI agents write code faster than anyone can read it. That changes what matters. Building is no longer the hard part. Knowing that what was built is right, is. Castle is six steps that make the right thing the easy thing, and make the wrong thing loud.
 
@@ -28,6 +28,10 @@ AI agents write code faster than anyone can read it. That changes what matters. 
 | **T** | [Test](test.md) | Write the proof first. Then seal it. | ATDD, test first development, immutable oracles |
 | **L** | [Loop](loop.md) | Build. Run. Fix. Repeat. Until everything is green. | Continuous integration, quality gates |
 | **E** | [Evidence](evidence.md) | Show the proof. Get a second look. Record the trail. | Independent V and V, traceability, ADRs |
+
+## Under scrutiny
+
+Castle is meant to survive hard questions. [Measure](measure.md) shows how to tell whether it works. [Standards](standards.md) maps it to established practice, honestly. [Limits](limits.md) says where it can fail, and when not to use it.
 
 ## How to read these pages
 

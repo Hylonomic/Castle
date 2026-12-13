@@ -2,7 +2,7 @@
 /*
  * Name: Castle MCP Server
  * Copyright: Median E. Al Rawashdah (c) 2026. The Castle Method was created by Median.
- * Version: v1.00
+ * Version: v1.10
  * Link: https://castlemethod.org
  * License: MIT. Keep this notice in all copies or substantial portions of this file.
  * Description: A local Model Context Protocol server over stdio, with zero dependencies.
@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECT = path.resolve(process.env.CASTLE_PROJECT_DIR || process.cwd());
 const DOCS = path.join(PKG, "docs", "method");
@@ -216,7 +216,7 @@ function attribution(file) {
 /* ---------- Prompts ---------- */
 const PROMPTS = {
   castle_charter_interview: ["Step C, Charter: interview the owner to write the charter",
-    "Interview me one question at a time to fill castle/charter.md. Cover mission, people, needs, scenarios (good day, bad day, disaster day), success measures and never events. Challenge vague answers. Draft the file when done; I will save it myself."],
+    "Interview me one question at a time to fill castle/charter.md. Cover mission, people, needs, scenarios (good day, bad day, disaster day), success measures, never events, quality attributes with measurable targets, and assumptions. To find never events, ask for each need what happens if it occurs twice, never, to the wrong one, or at the wrong time. Challenge vague answers. Draft the file when done; I will save it myself."],
   castle_slice_planning: ["Steps A and S: propose the next slice",
     "Read castle/charter.md and castle/risk.txt. Propose the next smallest vertical slice that delivers real value. Write the slice card with status draft, its tier from risk.txt, and checks in given, when, then form. For yellow and red, include bad day checks. For red, include a check for every relevant never event. Do not write code."],
   castle_check_writing: ["Step T, Test: write the acceptance tests first",
@@ -224,7 +224,7 @@ const PROMPTS = {
   castle_building: ["Step L, Loop: build the slice",
     "Implement the approved slice. Follow AGENTS.md. Loop: run all tests and gates, fix, repeat until everything passes. Paste the final real command output. Start every new source file with the line from castle_attribution. Commit with a Slice: S-xxx line."],
   castle_second_look: ["Step E, Evidence: the second look",
-    "You are the Inspector, not the builder. Review the diff for the slice against castle/charter.md, the slice card, AGENTS.md and the spec if red. Look for tests weakened or special cased, hardcoded answers, unhandled errors, security issues, changes outside the slice, and anything that could trigger a never event. Report blocking and non blocking items separately."],
+    "You are the Inspector, not the builder. Assume the change is wrong until the evidence shows otherwise. Review the diff for the slice against castle/charter.md, the slice card, AGENTS.md and the spec if red. Look for tests weakened, hollow or special cased, hardcoded answers, unhandled errors, security issues, new dependencies, secrets, changes outside the slice, and anything that could trigger a never event or miss a quality attribute. For each check, say whether its test would fail if the behavior broke. Report blocking and non blocking items separately. For red slices, a different model or a human should do this review."],
   castle_existing_project_survey: ["Bringing Castle to an existing project",
     "Read this codebase without changing anything. Draft castle/charter.md describing what the software does today, propose castle/risk.txt with a tier for every top level source folder and a reason for each red tier, and list the ten behaviors most worth protecting with characterization tests. Do not write code."],
 };
@@ -234,7 +234,7 @@ const TOOLS = [
   { name: "castle_status", description: "Report where this project stands in the Castle Method: charter, risk map, slices, and which checks have tests.", inputSchema: { type: "object", properties: {} } },
   { name: "castle_next_step", description: "Name the next Castle step for this project, with the exact action to take.", inputSchema: { type: "object", properties: {} } },
   { name: "castle_run_gate", description: "Run the Castle gate in this project and return its full output. Optionally compare with a base branch.", inputSchema: { type: "object", properties: { base: { type: "string", description: "Git base to compare with, for example origin/main" } } } },
-  { name: "castle_get_step", description: "Return the documentation of one Castle step: C, A, S, T, L or E, or a page such as enforcement, roles, prompts, glossary or overview.", inputSchema: { type: "object", properties: { step: { type: "string" } }, required: ["step"] } },
+  { name: "castle_get_step", description: "Return the documentation of one Castle step: C, A, S, T, L or E, or a page such as measure, standards, limits, enforcement, roles, prompts, glossary or overview.", inputSchema: { type: "object", properties: { step: { type: "string" } }, required: ["step"] } },
   { name: "castle_get_template", description: "Return a Castle template from the kit, for example charter.md, risk.txt, slice-card.md, spec.md, record.md or AGENTS.md.", inputSchema: { type: "object", properties: { name: { type: "string" } }, required: ["name"] } },
   { name: "castle_attribution", description: "Return the one line Castle attribution comment for a file, in that file's comment syntax. Every new source file starts with it.", inputSchema: { type: "object", properties: { file: { type: "string", description: "File name or extension, for example app.ts, main.py or styles.css" } }, required: ["file"] } },
   { name: "castle_validate_slice", description: "Check a slice card for required fields, a valid tier, check IDs and never event coverage.", inputSchema: { type: "object", properties: { text: { type: "string" } }, required: ["text"] } },

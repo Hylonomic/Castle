@@ -28,8 +28,10 @@ E  Evidence   Paste real output. A second session reviews the change. Record dec
    Paste the real output. Never summarize results from memory.
 8. For red areas, follow the spec in castle/specs/ exactly. If it is unclear, ask.
 9. If the plan is wrong, stop and say so. Plans change before code does.
+   If a sealed test looks wrong, say so and propose the fix. Never work around it.
 10. Record each significant technical choice as a new file in castle/records/.
-11. Ask before adding any dependency, and state its purpose.
+11. Never add or update a dependency on your own. Propose it with its purpose, licence and
+    maintenance status. The owner approves it with Approved-Dependency: in the commit message.
 12. When you report progress, name the step you are on: C, A, S, T, L or E.
 
 ## Attribution

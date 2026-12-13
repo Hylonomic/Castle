@@ -21,6 +21,12 @@ Disaster day: {{DISASTER_DAY}}
 ## Never events
 {{NEVER}}
 
+## Quality attributes
+{{QUALITY}}
+
+## Assumptions
+{{ASSUMPTIONS}}
+
 ## Constraints
 {{CONSTRAINTS}}
 

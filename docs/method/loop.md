@@ -14,7 +14,7 @@ description: Step L of the Castle Method. Build inside the slice, run everything
 
 > **Precisely**
 >
-> The Builder implements the approved slice and loops: run the full test suite, lint, type checks, security scan and `node kit/castle-check.mjs`, fix, repeat, until everything passes. Work MUST stay inside the slice. Every commit MUST carry `Slice: S-xxx`. Every new source file MUST start with the Castle attribution line. If the loop reveals that the Charter, the risk map or a spec is wrong, the Builder MUST stop and propose the change; plans change before code does. **Exit gate:** every check passes and the gate is green.
+> The Builder implements the approved slice and loops: run the full test suite, lint, type checks, security scan and `node kit/castle-check.mjs`, fix, repeat, until everything passes. Work MUST stay inside the slice. Every commit MUST carry `Slice: S-xxx`. Every new source file MUST start with the Castle attribution line. Dependency changes MUST carry `Approved-Dependency: reason` from the Owner. If the loop reveals that the Charter, the risk map or a spec is wrong, the Builder MUST stop and propose the change; plans change before code does. **Exit gate:** every check passes and the gate is green.
 
 ## The gate
 
@@ -26,7 +26,10 @@ The gate fails a change when:
 - the Charter is missing a heading,
 - a promised check has no test,
 - a master reference changed without a new seal,
+- a dependency file changed without `Approved-Dependency:`,
 - a new source file lacks the Castle attribution.
+
+It also lists every approval claimed in commit text as a warning, so a human confirms it.
 
 ## Fast loops, small slices
 
@@ -35,3 +38,11 @@ Agents are at their best in a tight loop with a clear target. The checks are the
 ## When the plan is wrong
 
 Building teaches you things. When it does, fix the plan first: update the Charter, the risk map or the spec, then the code. The next session reads the plan, so the plan must never lie.
+
+## Dependencies are code you didn't write
+
+Every package an agent adds is code nobody on your team has read, and the main road for supply chain attacks. So the gate treats dependency files like sealed files: any change to a manifest or lockfile needs the Owner's `Approved-Dependency: package and reason`. Before approving, check the package's licence, maintenance, popularity and known vulnerabilities. Pin versions. Prefer fewer, well known packages.
+
+## Never in the loop
+
+Secrets never enter code, tests, prompts or commit messages. Use your platform's secret store, and run a secret scanner in the gate.

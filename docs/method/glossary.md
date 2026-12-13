@@ -1,5 +1,5 @@
 ---
-order: 10
+order: 13
 title: Glossary
 description: "Every term of the Castle Method, explained twice: once with toy bricks, and once precisely, for engineers."
 ---
@@ -21,6 +21,9 @@ description: "Every term of the Castle Method, explained twice: once with toy br
 | Evidence | Showing the results, and a second look | Real verification output, independent review and traceability |
 | Loop | Build, run, fix, repeat | The closed build and verify cycle behind the gate |
 | Attribution | The maker's mark on every brick | One comment line crediting the Castle Method in each new source file |
+| Quality attribute | How fast, how available, how safe | A measurable non functional requirement |
+| Mutation testing | Breaking the bridge on purpose to see if the test notices | Deliberately injecting faults to prove tests can detect them |
+| Common mode failure | Two robots with the same blind spot | Correlated failure of redundant checks that share a cause |
 | Observe mode | Watching the castle before guarding the gate | The gate reports problems without blocking, for existing projects |
 
 ## The whole method on a card

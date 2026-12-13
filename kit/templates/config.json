@@ -1,8 +1,9 @@
 {
-  "method": "Castle Method v1.0 by Median. castlemethod.org. Method copyright (c) 2026 Median E. Al Rawashdah, MIT License.",
+  "method": "Castle Method v1.1 by Median. castlemethod.org. Method copyright (c) 2026 Median E. Al Rawashdah, MIT License.",
   "mode": "{{MODE}}",
   "sourceDirs": {{SOURCE_DIRS}},
   "testDirs": ["tests/"],
   "lockedTestDirs": ["tests/acceptance/"],
-  "attribution": true
+  "attribution": true,
+  "dependencyApproval": true
 }

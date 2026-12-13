@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 10
 title: Enforcement
 description: The five layers that make the Castle Method hold, even when an agent forgets the rules.
 ---
