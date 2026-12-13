@@ -96,7 +96,7 @@ test("C-014 castle_next_step points a project with no charter to step C, and a c
 
 test("C-015 castle_get_step and resources return the method docs; templates come from the kit", async () => {
   const { s } = await ready(project({}));
-  assert.match(text(await s.call("tools/call", { name: "castle_get_step", arguments: { step: "S" } })), /Seal/);
+  assert.match(text(await s.call("tools/call", { name: "castle_get_step", arguments: { step: "S" } })), /Specify/);
   const r = await s.call("resources/read", { uri: "castle://method/assess" });
   assert.match(r.result.contents[0].text, /Assess/);
   assert.match(text(await s.call("tools/call", { name: "castle_get_template", arguments: { name: "slice-card.md" } })), /ID: S-001/);

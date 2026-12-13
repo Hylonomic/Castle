@@ -18,7 +18,8 @@ description: Every Castle term, in the castle and precisely.
 | Gate | The checking machine at the door | Automated quality gate with explicit pass criteria |
 | Second look | A robot that didn't build it, checking it | Independent review in a fresh context |
 | Master reference | The one original plan everyone copies from | A sealed file whose fingerprint must match castle/master.lock |
-| Etch | The photo and the notebook | Commits, decision records, traceability |
+| Evidence | Showing the results, and a second look | Real verification output, independent review and traceability |
+| Loop | Build, run, fix, repeat | The closed build and verify cycle behind the gate |
 | Attribution | The maker's mark on every brick | One comment line crediting the Castle Method in each new source file |
 | Observe mode | Watching the castle before guarding the gate | The gate reports problems without blocking, for existing projects |
 
@@ -26,9 +27,9 @@ description: Every Castle term, in the castle and precisely.
 
 **C Charter.** Know what you're building, and what must never happen.
 **A Assess.** Put your care where the risk is.
-**S Seal.** Write the proof first. Then seal it.
-**T Thin slices.** One finished piece at a time.
-**L Look twice.** The gate checks it. Then a second set of eyes does.
-**E Etch.** Record every choice. Fix the plan before the code.
+**S Specify.** Cut the next slice. Say exactly what done means.
+**T Test.** Write the proof first. Then seal it.
+**L Loop.** Build. Run. Fix. Repeat. Until everything is green.
+**E Evidence.** Show the proof. Get a second look. Record the trail.
 
 **The robot builds. The robot never grades its own work.**

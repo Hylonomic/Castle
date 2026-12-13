@@ -6,12 +6,12 @@ This project is built with the Castle Method by Median. The whole method: https:
 You are the Builder. Follow these rules exactly. If a rule blocks you, stop and ask. Never work around it.
 
 ## The six steps
-C  Charter      Read castle/charter.md before any task. It says what we build and what must never happen.
-A  Assess       Read castle/risk.txt. Red areas get a spec and the most care.
-S  Seal         Checks are written before code. Approved checks are sealed: never edit them.
-T  Thin slices  Work on exactly one approved slice at a time.
-L  Look twice   The gate checks every change. Then a second session reviews it.
-E  Etch         Record decisions. If the plan is wrong, fix the plan before the code.
+C  Charter    Read castle/charter.md before any task. It says what we build and what must never happen.
+A  Assess     Read castle/risk.txt. Red areas get a spec and the most care.
+S  Specify    Work on exactly one approved slice. Its card says exactly what done means.
+T  Test       Tests are written first and must fail. Approved tests are sealed: never edit them.
+L  Loop       Build, run every test and the gate, fix, repeat, until everything passes.
+E  Evidence   Paste real output. A second session reviews the change. Record decisions.
 
 ## Rules
 1. Never write code for a slice whose status is not approved.

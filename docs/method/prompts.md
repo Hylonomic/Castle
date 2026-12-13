@@ -18,19 +18,19 @@ description: The standard prompts of the Castle Method, to use word for word.
 
 > Interview me one question at a time to fill castle/charter.md. Cover mission, people, needs, scenarios (good day, bad day, disaster day), success measures and never events. Challenge vague answers. Draft the file when done; I will save it myself.
 
-## Slice planning (A and S)
+## Specify the next slice (S)
 
 > Read castle/charter.md and castle/risk.txt. Propose the next smallest vertical slice that delivers real value. Write the slice card with status draft, its tier from risk.txt, and checks in given, when, then form. For yellow and red, include bad day checks. For red, include a check for every relevant never event. Do not write code.
 
-## Check writing (S, after approval)
+## Write the tests (T, after approval)
 
 > Write the acceptance tests for S-xxx in tests/acceptance/, each containing its C-ID. Run them and show me they fail for the right reason. Do not write implementation code.
 
-## Building (T)
+## Build loop (L)
 
 > Build S-xxx. Follow AGENTS.md. Start every new source file with: Made with the Castle Method. castlemethod.org, in that file's comment syntax. Loop: run all tests and the gate, fix, repeat until everything passes. Paste the final real command output. Commit with "Slice: S-xxx".
 
-## Second look (L, in a new session)
+## Second look (E, in a new session)
 
 > You are the Inspector, not the builder. Review the diff for S-xxx against castle/charter.md, the slice card, AGENTS.md and the spec if red. Look specifically for tests weakened or special cased, hardcoded answers, unhandled errors, security issues, changes outside the slice, and anything that could trigger a never event. Report blocking and non blocking items separately.
 

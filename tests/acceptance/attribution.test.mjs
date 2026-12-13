@@ -26,8 +26,8 @@ const MUST_CARRY = [
   "kit/templates/record.md", "kit/templates/commit-msg",
   "kit/templates/castle-ci.yml", "kit/templates/CODEOWNERS",
   "docs/method/README.md", "docs/method/charter.md", "docs/method/assess.md",
-  "docs/method/seal.md", "docs/method/thin-slices.md", "docs/method/look-twice.md",
-  "docs/method/etch.md", "mcp/README.md",
+  "docs/method/specify.md", "docs/method/test.md", "docs/method/loop.md",
+  "docs/method/evidence.md", "mcp/README.md",
 ];
 
 function walk(dir, out = []) {

@@ -52,4 +52,4 @@ Ask your agent to interview you, one question at a time. Use the prompt in [Stan
 
 ## Never events are the point
 
-Everything else can be negotiated. Never events cannot. Each one becomes a check, sealed before any code exists, in every slice that touches it.
+Everything else can be negotiated. Never events cannot. Each one becomes a check, and then a sealed test, in every slice that touches it.

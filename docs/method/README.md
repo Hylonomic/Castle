@@ -16,7 +16,7 @@ AI agents write code faster than anyone can read it. That changes what matters. 
 
 > **Precisely**
 >
-> Castle is a lightweight, risk scaled development method for agent built software. It compresses operational analysis (Charter), criticality tiering (Assess), acceptance test driven development with immutable oracles (Seal), vertical slicing (Thin slices), automated quality gates with independent verification (Look twice), and traceability with change control (Etch). It rests on one premise: **implementation is cheap. Verification is the bottleneck.**
+> Castle is a lightweight, risk scaled development method for agent built software. It compresses operational analysis (Charter), criticality tiering (Assess), vertical slicing with executable acceptance criteria (Specify), test first development with immutable oracles (Test), a closed build and verify loop behind automated quality gates (Loop), and independent verification with traceability (Evidence). It rests on one premise: **implementation is cheap. Verification is the bottleneck.**
 
 ## The six steps
 
@@ -24,10 +24,10 @@ AI agents write code faster than anyone can read it. That changes what matters. 
 |---|---|---|---|
 | **C** | [Charter](charter.md) | Know what you're building, and what must never happen. | Operational analysis, ConOps, hazard identification |
 | **A** | [Assess](assess.md) | Put your care where the risk is. | Criticality levels, risk based testing |
-| **S** | [Seal](seal.md) | Write the proof first. Then seal it. | ATDD, BDD, design by contract |
-| **T** | [Thin slices](thin-slices.md) | One finished piece at a time. | Vertical slicing, walking skeleton |
-| **L** | [Look twice](look-twice.md) | The gate checks it. Then a second set of eyes does. | CI quality gates, independent V and V |
-| **E** | [Etch](etch.md) | Record every choice. Fix the plan before the code. | Traceability, ADRs, change control |
+| **S** | [Specify](specify.md) | Cut the next slice. Say exactly what done means. | Vertical slicing, BDD, design by contract |
+| **T** | [Test](test.md) | Write the proof first. Then seal it. | ATDD, test first development, immutable oracles |
+| **L** | [Loop](loop.md) | Build. Run. Fix. Repeat. Until everything is green. | Continuous integration, quality gates |
+| **E** | [Evidence](evidence.md) | Show the proof. Get a second look. Record the trail. | Independent V and V, traceability, ADRs |
 
 ## How to read these pages
 
@@ -58,10 +58,10 @@ project/
     risk.txt                A  green, yellow or red for every area
     config.json             where code and tests live; enforce or observe
     master.lock             sealed master references (optional)
-    slices/S-001.md         T  one card per slice
+    slices/S-001.md         S  one card per slice
     specs/S-001-spec.md     S  exact contracts, red areas only
     records/D-001.md        E  the decision log
-  tests/acceptance/         S  sealed checks, each carrying its C-ID
+  tests/acceptance/         T  sealed tests, each carrying its C-ID
   kit/                      L  the gate, the seal guard, the master seal
   .githooks/commit-msg
   .github/workflows/castle.yml

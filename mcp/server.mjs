@@ -58,7 +58,7 @@ function walk(dir, out = []) {
 }
 
 /* ---------- Method docs ---------- */
-const STEPS = { C: "charter", A: "assess", S: "seal", T: "thin-slices", L: "look-twice", E: "etch" };
+const STEPS = { C: "charter", A: "assess", S: "specify", T: "test", L: "loop", E: "evidence" };
 
 function docText(slug) {
   const raw = safeRead(DOCS, (slug === "overview" ? "README" : slug) + ".md");
@@ -149,20 +149,20 @@ function nextStep() {
     return "Step A, Assess: give every source folder a tier in castle/risk.txt: green, yellow or red. Anything touching money, security, deletion, safety or external contracts is red.";
   }
   if (p.slices.length === 0) {
-    return "Step S, Seal: propose the first slice. Run the prompt castle_slice_planning and write castle/slices/S-001.md with status draft. Do not write code yet.";
+    return "Step S, Specify: propose the first slice. Run the prompt castle_slice_planning and write castle/slices/S-001.md with status draft. Do not write code yet.";
   }
   const draft = p.slices.find((s) => s.status === "draft");
   if (draft) {
-    return "Step S, Seal: " + draft.id + " is a draft. The owner reads its checks and sets Status: approved before any code is written.";
+    return "Step S, Specify: " + draft.id + " is a draft. The owner reads its checks and sets Status: approved before any code is written.";
   }
   for (const s of p.slices.filter((x) => x.status === "approved" || x.status === "building")) {
     const missing = s.checks.filter((c) => !p.tested.has(c));
     if (missing.length) {
-      return "Step S, Seal: write failing acceptance tests for " + s.id + " covering " + missing.join(", ") + ", each carrying its check ID. Run the prompt castle_check_writing.";
+      return "Step T, Test: write failing acceptance tests for " + s.id + " covering " + missing.join(", ") + ", each carrying its check ID. The owner approves them, then they are sealed. Run the prompt castle_check_writing.";
     }
-    return "Step T, Thin slices: build " + s.id + " until every check passes. Step L, Look twice: run castle_run_gate, then castle_second_look in a fresh session. Step E, Etch: commit with Slice: " + s.id + " and set its status to done.";
+    return "Step L, Loop: build " + s.id + " and run every test and castle_run_gate until all pass. Step E, Evidence: paste the real output, run castle_second_look in a fresh session, then commit with Slice: " + s.id + " and set its status to done.";
   }
-  return "Every slice is done. Step S, Seal: propose the next smallest slice that delivers real value (prompt castle_slice_planning).";
+  return "Every slice is done. Step S, Specify: propose the next smallest slice that delivers real value (prompt castle_slice_planning).";
 }
 
 function runGate(base) {
@@ -219,11 +219,11 @@ const PROMPTS = {
     "Interview me one question at a time to fill castle/charter.md. Cover mission, people, needs, scenarios (good day, bad day, disaster day), success measures and never events. Challenge vague answers. Draft the file when done; I will save it myself."],
   castle_slice_planning: ["Steps A and S: propose the next slice",
     "Read castle/charter.md and castle/risk.txt. Propose the next smallest vertical slice that delivers real value. Write the slice card with status draft, its tier from risk.txt, and checks in given, when, then form. For yellow and red, include bad day checks. For red, include a check for every relevant never event. Do not write code."],
-  castle_check_writing: ["Step S, Seal: write the sealed acceptance tests",
+  castle_check_writing: ["Step T, Test: write the acceptance tests first",
     "Write the acceptance tests for the approved slice in tests/acceptance/, each containing its C-ID. Run them and show me they fail for the right reason. Do not write implementation code."],
-  castle_building: ["Step T, Thin slices: build the slice",
+  castle_building: ["Step L, Loop: build the slice",
     "Implement the approved slice. Follow AGENTS.md. Loop: run all tests and gates, fix, repeat until everything passes. Paste the final real command output. Start every new source file with the line from castle_attribution. Commit with a Slice: S-xxx line."],
-  castle_second_look: ["Step L, Look twice: the second look",
+  castle_second_look: ["Step E, Evidence: the second look",
     "You are the Inspector, not the builder. Review the diff for the slice against castle/charter.md, the slice card, AGENTS.md and the spec if red. Look for tests weakened or special cased, hardcoded answers, unhandled errors, security issues, changes outside the slice, and anything that could trigger a never event. Report blocking and non blocking items separately."],
   castle_existing_project_survey: ["Bringing Castle to an existing project",
     "Read this codebase without changing anything. Draft castle/charter.md describing what the software does today, propose castle/risk.txt with a tier for every top level source folder and a reason for each red tier, and list the ten behaviors most worth protecting with characterization tests. Do not write code."],

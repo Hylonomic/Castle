@@ -26,10 +26,10 @@ AI agents write code faster than anyone can read it. So building is no longer th
 |:-:|---|---|
 | **C** | **[Charter](docs/method/charter.md)** | Know what you're building, and what must never happen. |
 | **A** | **[Assess](docs/method/assess.md)** | Put your care where the risk is. |
-| **S** | **[Seal](docs/method/seal.md)** | Write the proof first. Then seal it. |
-| **T** | **[Thin slices](docs/method/thin-slices.md)** | One finished piece at a time. |
-| **L** | **[Look twice](docs/method/look-twice.md)** | The gate checks it. Then a second set of eyes does. |
-| **E** | **[Etch](docs/method/etch.md)** | Record every choice. Fix the plan before the code. |
+| **S** | **[Specify](docs/method/specify.md)** | Cut the next slice. Say exactly what done means. |
+| **T** | **[Test](docs/method/test.md)** | Write the proof first. Then seal it. |
+| **L** | **[Loop](docs/method/loop.md)** | Build. Run. Fix. Repeat. Until everything is green. |
+| **E** | **[Evidence](docs/method/evidence.md)** | Show the proof. Get a second look. Record the trail. |
 
 Every page explains each step twice: once with toy bricks, simple enough for a ten year old, and once precisely, strict enough for a systems architect. Start with **[the method in one page](docs/method/README.md)**.
 
