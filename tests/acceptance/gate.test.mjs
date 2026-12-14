@@ -95,7 +95,7 @@ test("C-001 good work with a Slice line passes and shows attribution", () => {
   commit(dir, { "src/garden/garden.js": "export const flowers = 4;\n" }, "More flowers\n\nSlice: S-001");
   const r = gate(dir);
   assert.equal(r.code, 0, r.out);
-  assert.match(r.out, /Castle Method v1\.2 by Median \| Copyright \(c\) 2026 Median E\. Al Rawashdah, MIT License \| https:\/\/castlemethod\.org/);
+  assert.match(r.out, /Castle Method v1\.3 by Median \| Copyright \(c\) 2026 Median E\. Al Rawashdah, MIT License \| https:\/\/castlemethod\.org/);
 });
 
 test("C-002 source change without a Slice line is bounced", () => {

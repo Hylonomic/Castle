@@ -6,3 +6,6 @@ Apply the rule to the gate's existing staged and CI changed-file inputs. Treat r
 Preserve existing red spec update and confirmation semantics. Preserve unrelated slice, seal, attribution and dependency checks. Keep the existing area inventory diagnostic as a separate advisory. Use the current Node runtime without new dependencies, network access or a repository-wide file scan.
 
 Before enforcement on an existing project, run in observe mode against representative changes and classify uncovered source paths. Roll back by restoring the preceding approved kit revision. The red reviewer should challenge sibling coverage, prefix collisions, mode handling and order-dependent downgrades independently before accepting the suite.
+
+
+The v1.3 release updates the gate, its output version, method config and risk-map labels, starter config, package metadata, MCP version, README badge and component version headers as one release slice. Existing acceptance checks that assert the current method version require explicit Owner approval when updated. Commit messages name S-007 and identify the approved test update.
