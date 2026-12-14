@@ -29,6 +29,8 @@ AI agents write code faster than anyone can read it. That changes what matters. 
 | **L** | [Loop](loop.md) | Build. Run. Fix. Repeat. Until everything is green. | Continuous integration, quality gates |
 | **E** | [Evidence](evidence.md) | Show the proof. Get a second look. Record the trail. | Independent V and V, traceability, ADRs |
 
+Working alone or across teams? [Roles](roles.md) shows who approves the checks, who inspects the change and who can release it.
+
 ## Under scrutiny
 
 Castle is meant to survive hard questions. [Measure](measure.md) shows how to tell whether it works. [Standards](standards.md) maps it to established practice, honestly. [Limits](limits.md) says where it can fail, and when not to use it.

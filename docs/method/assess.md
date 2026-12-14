@@ -34,6 +34,8 @@ yellow    src/api/
 green     src/ui/
 ```
 
+Each changed source file needs a matching entry. A directory covers its descendants. If two entries match, the higher tier applies. Before switching an existing project to enforce mode, run in observe mode and use the reported paths to fill gaps in the risk map.
+
 ## Why it works
 
 Uniform rigor wastes effort on the garden and starves the drawbridge. Tiers make the method light where it can be, and strict where it must be. Ten lines of text decide where every future hour of review goes.
