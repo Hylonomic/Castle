@@ -2,7 +2,7 @@
 /*
  * Name: Castle Master Seal
  * Copyright: Median E. Al Rawashdah (c) 2026. The Castle Method was created by Median.
- * Version: v1.00
+ * Version: v1.30
  * Link: https://castlemethod.org
  * License: MIT. Keep this notice in all copies or substantial portions of this file.
  * Description: Seals master reference files by writing their sha256 fingerprints to

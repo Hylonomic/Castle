@@ -1,5 +1,11 @@
 # Changelog
 
+## Castle 1.3 (2026-12-14)
+
+- The gate reports the exact changed source path that has no risk tier. Enforce mode blocks the change. Observe mode reports it. If classifications overlap, the highest tier applies.
+- Roles now walks through a solo slice, an interface shared by two teams, and the decisions that stay with a safety-critical program.
+- The unattended runner rehearsal demonstrated review, correction and recovery for a static artifact. Other targets need their own qualification evidence and release authority.
+
 ## Castle 1.2 (2026-12-13)
 Fewer false alarms. More real proof.
 

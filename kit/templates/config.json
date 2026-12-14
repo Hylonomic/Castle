@@ -1,5 +1,5 @@
 {
-  "method": "Castle Method v1.2 by Median. castlemethod.org. Method copyright (c) 2026 Median E. Al Rawashdah, MIT License.",
+  "method": "Castle Method v1.3 by Median. castlemethod.org. Method copyright (c) 2026 Median E. Al Rawashdah, MIT License.",
   "mode": "{{MODE}}",
   "sourceDirs": {{SOURCE_DIRS}},
   "testDirs": ["tests/"],

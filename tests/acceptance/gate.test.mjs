@@ -1,7 +1,7 @@
 /*
  * Name: Castle Gate Acceptance Tests
  * Copyright: Median E. Al Rawashdah (c) 2026. The Castle Method was created by Median.
- * Version: v1.00
+ * Version: v1.30
  * Link: https://castlemethod.org
  * License: MIT
  * Description: Builds throwaway git repositories and proves that the gate passes good

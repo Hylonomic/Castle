@@ -13,6 +13,7 @@
 <p align="center">
   <a href="https://castlemethod.org"><img alt="Website" src="https://img.shields.io/badge/castlemethod.org-f5b942?style=for-the-badge&labelColor=0b0b0d"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-f5f5f7?style=for-the-badge&labelColor=0b0b0d"></a>
+  <a href="https://github.com/Hylonomic/Castle/releases/tag/v1.3.0"><img alt="Castle v1.3" src="https://img.shields.io/badge/Castle-v1.3-f5b942?style=for-the-badge&labelColor=0b0b0d"></a>
   <a href="mcp/README.md"><img alt="MCP server" src="https://img.shields.io/badge/MCP-ready-8ab4ff?style=for-the-badge&labelColor=0b0b0d"></a>
 </p>
 

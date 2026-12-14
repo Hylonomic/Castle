@@ -1,6 +1,6 @@
 {
   "name": "castle-method",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "The Castle Method for building software with AI agents, by Median. Six steps, a gate, and a local MCP server. castlemethod.org",
   "author": "Median E. Al Rawashdah",
   "license": "MIT",

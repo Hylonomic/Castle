@@ -2,7 +2,7 @@
 /*
  * Name: Castle MCP Server
  * Copyright: Median E. Al Rawashdah (c) 2026. The Castle Method was created by Median.
- * Version: v1.10
+ * Version: v1.30
  * Link: https://castlemethod.org
  * License: MIT. Keep this notice in all copies or substantial portions of this file.
  * Description: A local Model Context Protocol server over stdio, with zero dependencies.
@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const VERSION = "1.2.0";
+const VERSION = "1.3.0";
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECT = path.resolve(process.env.CASTLE_PROJECT_DIR || process.cwd());
 const DOCS = path.join(PKG, "docs", "method");

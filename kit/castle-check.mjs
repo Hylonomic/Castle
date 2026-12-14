@@ -2,7 +2,7 @@
 /*
  * Name: Castle Gate
  * Copyright: Median E. Al Rawashdah (c) 2026. The Castle Method was created by Median.
- * Version: v1.20
+ * Version: v1.30
  * Link: https://castlemethod.org
  * License: MIT. Keep this notice in all copies or substantial portions of this file.
  * Description: The gate of the Castle Method. Verifies the charter, the risk map, slice cards,
@@ -30,7 +30,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-const METHOD_VERSION = "1.2";
+const METHOD_VERSION = "1.3";
 const AUTHOR = "Median E. Al Rawashdah";
 const HOME = "https://castlemethod.org";
 const ATTRIBUTION_MARK = "castlemethod.org";
@@ -167,8 +167,13 @@ function checkCharter() {
   log("INFO", "Charter checked", "Confirms Step C is complete before any building is accepted.");
 }
 
+function pathInArea(file, area) {
+  const root = path.posix.normalize(area).replace(/\/+$/, "");
+  return root === "." || file === root || file.startsWith(root + "/");
+}
+
 function loadRisk(cfg) {
-  const tiers = {};
+  const tiers = Object.create(null);
   if (!exists(RISK)) {
     log("ERROR", RISK + " is missing",
       "Step A (Assess) requires a risk map so the gate knows which areas need extra protection.");
@@ -185,7 +190,9 @@ function loadRisk(cfg) {
         "Each line must be a tier (green, yellow or red) followed by one path, otherwise that area cannot be classified.");
       return;
     }
-    tiers[parts[1]] = parts[0].toLowerCase();
+    const area = parts[1].replace(/\/+$/, "");
+    const tier = parts[0].toLowerCase();
+    if (VALID_TIERS.indexOf(tier) > VALID_TIERS.indexOf(tiers[area])) tiers[area] = tier;
   });
   for (const src of cfg.sourceDirs) {
     if (!exists(src) || !fs.statSync(src).isDirectory()) {
@@ -195,11 +202,11 @@ function loadRisk(cfg) {
       if (!entry.isDirectory()) {
         continue;
       }
-      const area = src + entry.name + "/";
-      const covered = Object.keys(tiers).some((p) => area.startsWith(p) || p.startsWith(area));
+      const area = path.posix.join(src, entry.name);
+      const covered = Object.keys(tiers).some((p) => pathInArea(area, p) || pathInArea(p, area));
       if (!covered) {
         log("WARN", area + " has no tier in " + RISK,
-          "Unclassified areas are treated as green, so risky code there would get no extra protection.");
+          "Classify source files here before changing them in enforce mode.");
       }
     }
   }
@@ -323,9 +330,9 @@ const CODE_FILE = /\.(m?js|cjs|jsx|ts|tsx|mts|cts|py|rb|go|rs|java|kt|kts|scala|
 
 function addedFiles() {
   const out = STAGED
-    ? git(["diff", "--cached", "--name-only", "--diff-filter=A"])
-    : git(["diff", "--name-only", "--diff-filter=A", BASE + "...HEAD"]);
-  return out.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    ? git(["diff", "--cached", "-z", "--name-only", "--diff-filter=A"])
+    : git(["diff", "-z", "--name-only", "--diff-filter=A", BASE + "...HEAD"]);
+  return out.split("\0").filter(Boolean);
 }
 
 function checkAttribution(cfg) {
@@ -335,7 +342,7 @@ function checkAttribution(cfg) {
     return;
   }
   const missing = addedFiles()
-    .filter((f) => cfg.sourceDirs.some((d) => f.startsWith(d)) && CODE_FILE.test(f) && exists(f))
+    .filter((f) => cfg.sourceDirs.some((d) => pathInArea(f, d)) && CODE_FILE.test(f) && exists(f))
     .filter((f) => !read(f).slice(0, 4000).includes(ATTRIBUTION_MARK));
   for (const f of missing) {
     log("ERROR", "New source file without the Castle attribution: " + f,
@@ -346,9 +353,9 @@ function checkAttribution(cfg) {
 
 function changedFiles() {
   const out = STAGED
-    ? git(["diff", "--cached", "--name-only"])
-    : git(["diff", "--name-only", BASE + "...HEAD"]);
-  return out.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    ? git(["diff", "--cached", "--no-renames", "-z", "--name-only"])
+    : git(["diff", "-z", "--no-renames", "--name-only", BASE + "...HEAD"]);
+  return out.split("\0").filter(Boolean);
 }
 
 function commitMessages() {
@@ -417,13 +424,19 @@ function dependenciesChanged(file) {
 }
 
 function checkChanges(cfg, tiers, files, messages) {
-  const src = files.filter((f) => cfg.sourceDirs.some((d) => f.startsWith(d)));
+  const src = files.filter((f) => cfg.sourceDirs.some((d) => pathInArea(f, d)));
+  const areas = Object.keys(tiers);
+  for (const file of src) {
+    if (!areas.some((area) => pathInArea(file, area))) {
+      log("ERROR", file + " has no risk tier", "Classify this source path in " + RISK + ".");
+    }
+  }
   if (src.length > 0 && !SLICE_LINE.test(messages)) {
     log("ERROR", "Source changed without a Slice: S-xxx line in the commit message",
       "Every code change must name the slice it serves, otherwise it cannot be traced to a need or a check.");
   }
   const reds = Object.keys(tiers).filter((p) => tiers[p] === "red");
-  const redSrc = src.filter((f) => reds.some((r) => f.startsWith(r)));
+  const redSrc = src.filter((f) => reds.some((r) => pathInArea(f, r)));
   const specChanged = files.some((f) => f.startsWith(SPEC_DIR));
   if (redSrc.length > 0 && !specChanged && !messages.includes("Spec-Unchanged-Confirmed:")) {
     log("ERROR", "Red tier code changed without a spec update: " + redSrc.join(", "),

@@ -1,7 +1,7 @@
 /*
  * Name: Castle Attribution Acceptance Tests
  * Copyright: Median E. Al Rawashdah (c) 2026. MIT License.
- * Version: v1.00
+ * Version: v1.30
  * Link: https://castlemethod.org
  * License: MIT
  * Description: Proves the creator's name appears in every file that carries attribution, and
